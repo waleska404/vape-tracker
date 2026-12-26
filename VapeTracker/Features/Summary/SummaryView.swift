@@ -2,14 +2,16 @@ import SwiftUI
 
 struct SummaryView: View {
     let device: DeviceModel
+    let showUndated: (UserFilter) -> Void
     @State private var model: SummaryModel
     /// Counts returns to the foreground, when "today" may have changed.
     @State private var activation = 0
     @Environment(\.scenePhase) private var scenePhase
     @AppStorage(SessionGapSetting.key) private var gapSetting = SessionGapSetting.accessory
 
-    init(device: DeviceModel, dependencies: AppDependencies) {
+    init(device: DeviceModel, dependencies: AppDependencies, showUndated: @escaping (UserFilter) -> Void) {
         self.device = device
+        self.showUndated = showUndated
         _model = State(initialValue: SummaryModel(dependencies: dependencies))
     }
 
@@ -56,7 +58,9 @@ struct SummaryView: View {
                             MetricsSection(metrics: report.summary.metrics, sessionCount: report.sessionCount)
                             UsageChart(summary: report.summary, filter: report.filter)
                                 .card()
-                            CoverageSection(report: report, coverage: device.generation?.coverage)
+                            CoverageSection(
+                                report: report, coverage: device.generation?.coverage, showUndated: showUndated
+                            )
                                 .card()
                         }
                         .opacity(model.isLoading ? 0.5 : 1)
@@ -171,6 +175,7 @@ private struct MetricsSection: View {
 private struct CoverageSection: View {
     let report: UsageReport
     let coverage: CoverageState?
+    let showUndated: (UserFilter) -> Void
     @Environment(\.calendar) private var calendar
 
     var body: some View {
@@ -184,6 +189,7 @@ private struct CoverageSection: View {
                 Text(report.period == .all
                     ? "Events without a date count in the totals but are not in the chart."
                     : "Events without a date only count under All.")
+                Button("Show events without a date: \(report.summary.undatedCount)") { showUndated(report.filter) }
             }
             if report.summary.estimatedCount > 0 {
                 Text("Estimated time: \(report.summary.estimatedCount). It was worked out after syncing the accessory's clock.")

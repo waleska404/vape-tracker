@@ -7,6 +7,9 @@ struct SessionsView: View {
     @AppStorage(SessionGapSetting.key) private var gapSetting = SessionGapSetting.accessory
     @State private var period = UsagePeriod.last30Days
     @State private var filter = UserFilter.both
+    /// Counts returns to the foreground, when "today" may have changed.
+    @State private var activation = 0
+    @Environment(\.scenePhase) private var scenePhase
     @State private var history: SessionHistory?
     @State private var hasFailed = false
 
@@ -16,12 +19,13 @@ struct SessionsView: View {
         var period: UsagePeriod
         var filter: UserFilter
         var gapOverrideMs: Int64?
+        var activation: Int
     }
 
     private var request: Request {
         Request(
             deviceID: device.profile?.id, revision: device.revision,
-            period: period, filter: filter, gapOverrideMs: gapSetting.overrideMs
+            period: period, filter: filter, gapOverrideMs: gapSetting.overrideMs, activation: activation
         )
     }
 
@@ -38,6 +42,9 @@ struct SessionsView: View {
             .navigationDestination(for: PuffSession.self) { SessionDetailView(session: $0) }
         }
         .task(id: request) { await load() }
+        .onChange(of: scenePhase) {
+            if scenePhase == .active { activation += 1 }
+        }
     }
 
     private func load() async {

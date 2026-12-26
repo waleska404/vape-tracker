@@ -1,12 +1,22 @@
 import SwiftUI
 
+/// Filters and navigation of the history, which other tabs can set.
+struct HistoryViewState {
+    var period = UsagePeriod.last30Days
+    var filter = UserFilter.both
+    /// Only events with this kind of date, or nil for all of them.
+    var quality: TimeQuality?
+    var path = NavigationPath()
+}
+
 struct HistoryView: View {
     let device: DeviceModel
     let query: HistoryQuery
 
-    @State private var period = UsagePeriod.last30Days
-    @State private var filter = UserFilter.both
-    @State private var quality: TimeQuality?
+    @Binding var state: HistoryViewState
+    /// Counts returns to the foreground, when "today" may have changed.
+    @State private var activation = 0
+    @Environment(\.scenePhase) private var scenePhase
     @State private var history: EventHistory?
     @State private var hasFailed = false
 
@@ -16,16 +26,18 @@ struct HistoryView: View {
         var period: UsagePeriod
         var filter: UserFilter
         var quality: TimeQuality?
+        var activation: Int
     }
 
     private var request: Request {
         Request(
-            deviceID: device.profile?.id, revision: device.revision, period: period, filter: filter, quality: quality
+            deviceID: device.profile?.id, revision: device.revision,
+            period: state.period, filter: state.filter, quality: state.quality, activation: activation
         )
     }
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $state.path) {
             Group {
                 if let profile = device.profile {
                     list(for: profile)
@@ -37,12 +49,17 @@ struct HistoryView: View {
             .navigationDestination(for: PuffEvent.self) { EventDetailView(event: $0, query: query) }
         }
         .task(id: request) { await load() }
+        .onChange(of: scenePhase) {
+            if scenePhase == .active { activation += 1 }
+        }
     }
 
     private func load() async {
         guard let deviceID = request.deviceID else { return }
         do {
-            let result = try await query.events(device: deviceID, period: period, filter: filter, quality: quality)
+            let result = try await query.events(
+                device: deviceID, period: state.period, filter: state.filter, quality: state.quality
+            )
             guard !Task.isCancelled else { return }
             history = result
             hasFailed = false
@@ -54,10 +71,10 @@ struct HistoryView: View {
     private func list(for profile: DeviceProfile) -> some View {
         List {
             Section {
-                PeriodPicker(period: $period)
-                    .disabled(quality == .unknown)
-                UserPicker(filter: $filter)
-                Picker("Date", selection: $quality) {
+                PeriodPicker(period: $state.period)
+                    .disabled(state.quality == .unknown)
+                UserPicker(filter: $state.filter)
+                Picker("Date", selection: $state.quality) {
                     Text("Any").tag(TimeQuality?.none)
                     Text("Recorded").tag(TimeQuality?.some(.synced))
                     Text("Estimated").tag(TimeQuality?.some(.backfilled))
@@ -68,7 +85,7 @@ struct HistoryView: View {
                     .textCase(nil)
             } footer: {
                 if let history, history.hiddenUndatedCount > 0 {
-                    Button("Show events without a date: \(history.hiddenUndatedCount)") { quality = .unknown }
+                    Button("Show events without a date: \(history.hiddenUndatedCount)") { state.quality = .unknown }
                         .font(.footnote)
                 }
             }
