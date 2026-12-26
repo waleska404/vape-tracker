@@ -1,0 +1,44 @@
+# Vape Tracker
+
+iOS companion app for a standalone accessory that optically records when a vape's LED turns on and for how long. The accessory works without the phone and tells the owner's use apart from guests'. The app will keep the history and help understand usage patterns.
+
+It detects activations. It does not confirm inhalation or measure nicotine, dose or volume, and it is not a medical product.
+
+## Status
+
+| Area | State |
+|---|---|
+| Domain models and protocol v1 client | Done, tested |
+| Base navigation | Placeholder tabs |
+| Local storage, simulated device and sync | Not started |
+| Summary, history, sessions, device settings | Not started |
+| Bluetooth | Waiting for the final hardware and its contract |
+
+The app cannot connect to an accessory yet.
+
+## Requirements
+
+- Xcode 27 (built with 27.3), iOS 17 or later. No third-party dependencies.
+
+## Build and test
+
+```bash
+xcodebuild test -project VapeTracker.xcodeproj -scheme VapeTracker \
+  -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.3' \
+  -derivedDataPath build/DerivedData
+```
+
+If `xcodebuild` reports that it requires Xcode, prefix the command with `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer`.
+
+## Layout
+
+- `VapeTracker/Domain`: models, free of UI, storage and transport.
+- `VapeTracker/Infrastructure/Protocol`: framing, commands, validation and the protocol client.
+- `VapeTracker/Infrastructure/Transport`: the byte transport interface.
+- `VapeTracker/App`, `VapeTracker/Features`: composition root and SwiftUI views.
+- `VapeTracker_V08.ino`: accessory firmware V0.8 (Arduino Mega 2560), the source of truth for the protocol.
+- `docs/`: [protocol v1](docs/protocol-v1.md) and [decisions](docs/decisions/).
+
+## Privacy
+
+Everything stays on the device: no account, backend, analytics or third-party services.
