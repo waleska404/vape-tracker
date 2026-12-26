@@ -18,6 +18,8 @@ struct HistoryView: View {
     @State private var activation = 0
     @Environment(\.scenePhase) private var scenePhase
     @State private var history: EventHistory?
+    /// What `history` answers.
+    @State private var loadedRequest: Request?
     @State private var hasFailed = false
     @State private var isExporting = false
 
@@ -28,6 +30,11 @@ struct HistoryView: View {
         var filter: UserFilter
         var quality: TimeQuality?
         var activation: Int
+
+        /// Asks for the same events, though they may have changed since.
+        func hasSameFilters(as other: Request) -> Bool {
+            deviceID == other.deviceID && period == other.period && filter == other.filter && quality == other.quality
+        }
     }
 
     private var request: Request {
@@ -56,14 +63,33 @@ struct HistoryView: View {
     }
 
     private func load() async {
+        let request = request
         guard let deviceID = request.deviceID else { return }
+        // Also runs when coming back from a puff: keep every page already shown.
+        let isRefresh = loadedRequest?.hasSameFilters(as: request) ?? false
         do {
-            let result = try await query.events(
-                device: deviceID, period: state.period, filter: state.filter, quality: state.quality
+            let result = try await query.firstPage(
+                device: deviceID, period: request.period, filter: request.filter, quality: request.quality,
+                through: isRefresh ? history?.readThrough : nil
             )
             guard !Task.isCancelled else { return }
             history = result
+            loadedRequest = request
             hasFailed = false
+        } catch {
+            if !Task.isCancelled { hasFailed = true }
+        }
+    }
+
+    private func loadNextPage(before date: Date) async {
+        guard let request = loadedRequest, let deviceID = request.deviceID else { return }
+        do {
+            let page = try await query.nextPage(
+                device: deviceID, period: request.period, filter: request.filter, quality: request.quality, before: date
+            )
+            // The list may have been reloaded meanwhile.
+            guard !Task.isCancelled, loadedRequest == request, history?.next == date else { return }
+            history?.append(page)
         } catch {
             if !Task.isCancelled { hasFailed = true }
         }
@@ -88,7 +114,7 @@ struct HistoryView: View {
             if hasFailed {
                 Label("The data could not be saved or read on this iPhone.", systemImage: "exclamationmark.triangle")
             } else if let history {
-                if history.days.isEmpty, history.undated.isEmpty {
+                if history.days.isEmpty, history.undated.isEmpty, history.next == nil {
                     Text("No events match these filters.")
                         .foregroundStyle(.secondary)
                 }
@@ -99,7 +125,13 @@ struct HistoryView: View {
                         Text(day.start, format: .dateTime.weekday(.wide).day().month(.wide).year())
                     }
                 }
-                if !history.undated.isEmpty {
+                if let next = history.next {
+                    ProgressView()
+                        .frame(maxWidth: .infinity)
+                        .listRowBackground(Color.clear)
+                        .id(next)
+                        .task { await loadNextPage(before: next) }
+                } else if !history.undated.isEmpty {
                     Section("No date") { rows(history.undated) }
                 }
             }

@@ -217,9 +217,20 @@ actor SwiftDataEventRepository: EventRepository {
     }
 
     func datedEvents(device id: UUID, in dates: Range<Date>?) throws -> [PuffEvent] {
-        let lower = dates.map { Self.epochMs($0.lowerBound) } ?? .min
-        let upper = dates.map { Self.epochMs($0.upperBound) } ?? .max
-        let descriptor = FetchDescriptor<StoredEvent>(predicate: #Predicate { event in
+        try makeContext().fetch(Self.datedEvents(device: id, in: dates)).map { try $0.domainModel() }
+    }
+
+    func latestEvents(device id: UUID, in dates: Range<Date>, limit: Int) throws -> [PuffEvent] {
+        var descriptor = Self.datedEvents(device: id, in: dates)
+        descriptor.sortBy = [SortDescriptor(\.epochMs, order: .reverse)]
+        descriptor.fetchLimit = limit
+        return try makeContext().fetch(descriptor).map { try $0.domainModel() }
+    }
+
+    private static func datedEvents(device id: UUID, in dates: Range<Date>?) -> FetchDescriptor<StoredEvent> {
+        let lower = dates.map { epochMs($0.lowerBound) } ?? .min
+        let upper = dates.map { epochMs($0.upperBound) } ?? .max
+        return FetchDescriptor<StoredEvent>(predicate: #Predicate { event in
             // SwiftData cannot translate a forced unwrap.
             if let epochMs = event.epochMs {
                 event.deviceID == id && epochMs >= lower && epochMs < upper
@@ -227,7 +238,6 @@ actor SwiftDataEventRepository: EventRepository {
                 false
             }
         })
-        return try makeContext().fetch(descriptor).map { try $0.domainModel() }
     }
 
     func undatedEvents(device id: UUID) throws -> [PuffEvent] {

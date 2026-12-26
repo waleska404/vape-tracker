@@ -2,13 +2,15 @@ import SwiftUI
 
 /// Base navigation.
 struct RootTabView: View {
+    nonisolated static let hasSeenWelcomeKey = "hasSeenWelcome"
+
     private let dependencies: AppDependencies
     @State private var device: DeviceModel
-    @State private var tab = Tab.summary
+    @State private var section = Section.summary
     @State private var historyState = HistoryViewState()
-    @AppStorage("hasSeenWelcome") private var hasSeenWelcome = false
+    @AppStorage(Self.hasSeenWelcomeKey) private var hasSeenWelcome = false
 
-    private enum Tab { case summary, history, sessions, device }
+    private enum Section { case summary, history, sessions, device }
 
     init(dependencies: AppDependencies) {
         self.dependencies = dependencies
@@ -41,25 +43,25 @@ struct RootTabView: View {
     }
 
     private var tabs: some View {
-        TabView(selection: $tab) {
-            SummaryView(device: device, dependencies: dependencies, showUndated: showUndated)
-                .tabItem { Label("Summary", systemImage: "chart.bar") }
-                .tag(Tab.summary)
-            HistoryView(device: device, query: historyQuery, state: $historyState)
-                .tabItem { Label("History", systemImage: "list.bullet") }
-                .tag(Tab.history)
-            SessionsView(device: device, query: historyQuery)
-                .tabItem { Label("Sessions", systemImage: "clock") }
-                .tag(Tab.sessions)
-            DeviceView(model: device)
-                .tabItem { Label("Device", systemImage: "sensor") }
-                .tag(Tab.device)
+        TabView(selection: $section) {
+            Tab("Summary", systemImage: "chart.bar", value: Section.summary) {
+                SummaryView(device: device, dependencies: dependencies, showUndated: showUndated)
+            }
+            Tab("History", systemImage: "list.bullet", value: Section.history) {
+                HistoryView(device: device, query: historyQuery, state: $historyState)
+            }
+            Tab("Sessions", systemImage: "clock", value: Section.sessions) {
+                SessionsView(device: device, query: historyQuery)
+            }
+            Tab("Device", systemImage: "sensor", value: Section.device) {
+                DeviceView(model: device)
+            }
         }
     }
 
     /// Lists the events without a date that the summary counts.
     private func showUndated(for filter: UserFilter) {
         historyState = HistoryViewState(filter: filter, quality: .unknown)
-        tab = .history
+        section = .history
     }
 }

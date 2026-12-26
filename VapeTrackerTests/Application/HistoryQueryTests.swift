@@ -38,6 +38,63 @@ struct HistoryQueryTests {
         #expect(estimated == EventHistory(days: [], undated: [], hiddenUndatedCount: 0))
     }
 
+    /// Forty days with ten puffs each, one of them a guest's, and a date to look from.
+    private func longHistory() async throws -> (SyncEnvironment, now: Date) {
+        let environment = try await SyncEnvironment()
+        let day: Int64 = 86_400_000
+        let first: Int64 = 1_741_561_200_000 // Midnight in Madrid, across a clock change.
+        let records = (0..<Int64(400)).map { index in
+            PuffRecord(
+                eventID: index + 1, bootID: 1, startUptimeMs: nil, durationMs: 1000,
+                userMode: index % 10 == 0 ? .guest : .personal,
+                time: .synced(epochMs: first + index / 10 * day + index % 10 * 7_200_000)
+            )
+        }
+        _ = try await environment.repository.commit(
+            EventPage(
+                records: records, nextCursor: 400, hasMore: false,
+                bounds: HistoryBounds(oldestEventID: 1, newestEventID: 400, resetID: nil), isCursorBeforeRetained: false
+            ),
+            requestedAfter: 0, generation: environment.generationID, at: SimulatedAccessory.sampleNow
+        )
+        return (environment, Date(timeIntervalSince1970: Double(first + 39 * day + day / 2) / 1000))
+    }
+
+    @Test(arguments: [1, 7, 10, 25, 400, 1000], [UsagePeriod.today, .last7Days, .last30Days, .all])
+    func pagesAddUpToTheWholeHistory(pageSize: Int, period: UsagePeriod) async throws {
+        let (environment, now) = try await longHistory()
+        var query = query(environment, now: now)
+        query.pageSize = pageSize
+        let device = environment.deviceID
+        for (filter, quality) in [(UserFilter.both, TimeQuality?.none), (.guest, nil), (.both, .backfilled)] {
+            let whole = try await query.events(device: device, period: period, filter: filter, quality: quality)
+            var paged = try await query.firstPage(device: device, period: period, filter: filter, quality: quality)
+            while let next = paged.next {
+                let page = try await query.nextPage(device: device, period: period, filter: filter, quality: quality, before: next)
+                #expect(page.next.map { $0 < next } ?? true)
+                paged.append(page)
+            }
+            #expect(paged == whole)
+        }
+    }
+
+    @Test func aPageOnlyReadsWhatItNeeds() async throws {
+        let (environment, now) = try await longHistory()
+        var query = query(environment, now: now)
+        query.pageSize = 25
+        let device = environment.deviceID
+        let first = try await query.firstPage(device: device, period: .all, filter: .both, quality: nil)
+        #expect((25...50).contains(first.days.flatMap(\.events).count))
+        var both = first
+        both.append(try await query.nextPage(device: device, period: .all, filter: .both, quality: nil, before: try #require(first.next)))
+        // Refreshing keeps everything already shown.
+        let refreshed = try await query.firstPage(
+            device: device, period: .all, filter: .both, quality: nil, through: both.readThrough
+        )
+        #expect(refreshed.days.starts(with: both.days))
+        #expect(refreshed.days.count < 40)
+    }
+
     @Test(arguments: [nil, Int64(300_000), 600_000])
     func theSampleHasFourSessions(gapOverrideMs: Int64?) async throws {
         let environment = try await SyncEnvironment()

@@ -4,6 +4,8 @@ import SwiftUI
 struct WelcomeView: View {
     let model: DeviceModel
     let skip: () -> Void
+    /// Grows with the text, so that every paragraph starts at the same place.
+    @ScaledMetric(relativeTo: .title2) private var iconWidth = 32
 
     var body: some View {
         ScrollView {
@@ -47,7 +49,7 @@ struct WelcomeView: View {
             Image(systemName: systemImage)
                 .font(.title2)
                 .foregroundStyle(.tint)
-                .frame(minWidth: 32)
+                .frame(width: iconWidth)
                 .accessibilityHidden(true)
             Text(text)
         }

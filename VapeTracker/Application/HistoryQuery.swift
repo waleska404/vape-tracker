@@ -10,11 +10,28 @@ struct EventHistory: Sendable, Hashable {
     }
 
     /// Most recent first. Only days with events.
-    let days: [Day]
+    private(set) var days: [Day]
     /// Empty when a period is selected: these events cannot be placed in one.
     let undated: [PuffEvent]
     /// Undated events for the same user that are not listed.
     let hiddenUndatedCount: Int
+    /// Where the next page starts, or nil if every day is here.
+    private(set) var next: Date?
+
+    /// The oldest day read so far, with or without matching events.
+    var readThrough: Date? { next ?? days.last?.start }
+
+    mutating func append(_ page: DayPage) {
+        days += page.days
+        next = page.next
+    }
+}
+
+/// Whole days of the history, most recent first.
+struct DayPage: Sendable, Hashable {
+    var days: [EventHistory.Day] = []
+    /// Events before this date have not been read. Nil at the end of the history.
+    var next: Date?
 }
 
 struct SessionHistory: Sendable, Hashable {
@@ -43,25 +60,92 @@ struct HistoryQuery: Sendable {
     let repository: any EventRepository
     let now: @Sendable () -> Date
     let calendar: @Sendable () -> Calendar
+    var pageSize = 50
 
+    /// Everything that matches, in one go.
     /// - Parameter quality: Only events with this kind of date, or nil for all of them.
     func events(
         device id: UUID, period: UsagePeriod, filter: UserFilter, quality: TimeQuality?
     ) async throws -> EventHistory {
         let calendar = calendar()
-        func matches(_ event: PuffEvent) -> Bool {
-            filter.includes(event.record.userMode) && (quality == nil || quality == event.record.time.quality)
-        }
-        let undated = try await repository.undatedEvents(device: id).filter(matches)
-        // Asking for undated events is asking to leave periods aside.
-        let showsUndated = period == .all || quality == .unknown
         let dated = quality == .unknown ? [] : try await repository
             .datedEvents(device: id, in: period.dates(now: now(), calendar: calendar))
-            .filter(matches)
+            .filter { Self.matches($0, filter: filter, quality: quality) }
+        return try await history(
+            DayPage(days: Self.days(of: dated, start: \.record.time, calendar: calendar).map(EventHistory.Day.init)),
+            device: id, period: period, filter: filter, quality: quality
+        )
+    }
+
+    /// The first page. Continue with `nextPage` and append the result.
+    /// - Parameter date: Reads at least back to this date, to refresh what is already shown.
+    func firstPage(
+        device id: UUID, period: UsagePeriod, filter: UserFilter, quality: TimeQuality?, through date: Date? = nil
+    ) async throws -> EventHistory {
+        let page = quality == .unknown ? DayPage() : try await days(
+            device: id, period: period, filter: filter, quality: quality, before: nil, through: date
+        )
+        return try await history(page, device: id, period: period, filter: filter, quality: quality)
+    }
+
+    func nextPage(
+        device id: UUID, period: UsagePeriod, filter: UserFilter, quality: TimeQuality?, before date: Date
+    ) async throws -> DayPage {
+        try await days(device: id, period: period, filter: filter, quality: quality, before: date, through: nil)
+    }
+
+    /// Reads whole days until there is a page of matching events or the history ends.
+    private func days(
+        device id: UUID, period: UsagePeriod, filter: UserFilter, quality: TimeQuality?, before: Date?, through: Date?
+    ) async throws -> DayPage {
+        let calendar = calendar()
+        let dates = period.dates(now: now(), calendar: calendar) ?? .distantPast ..< .distantFuture
+        var end = min(before ?? dates.upperBound, dates.upperBound)
+        var events: [PuffEvent] = []
+        var next: Date?
+        var limit = pageSize
+        while end > dates.lowerBound {
+            try Task.checkCancellation()
+            var batch = try await repository.latestEvents(device: id, in: dates.lowerBound..<end, limit: limit)
+            next = nil
+            if batch.count == limit, let oldest = batch.last?.record.time.date {
+                // The limit may have cut the oldest day short: read that one in full.
+                let day = calendar.startOfDay(for: oldest)
+                let start = max(day, dates.lowerBound)
+                let dayEnd = min(calendar.date(byAdding: .day, value: 1, to: day) ?? end, end)
+                batch.removeAll { $0.record.time.date.map { $0 < dayEnd } ?? true }
+                batch += try await repository.datedEvents(device: id, in: start..<dayEnd)
+                next = start > dates.lowerBound ? start : nil
+            }
+            events += batch.filter { Self.matches($0, filter: filter, quality: quality) }
+            guard let start = next else { break }
+            end = start
+            if events.count >= pageSize, through.map({ start <= $0 }) ?? true { break }
+            // Few of these events match: look further back each time.
+            limit *= 4
+        }
+        return DayPage(
+            days: Self.days(of: events, start: \.record.time, calendar: calendar).map(EventHistory.Day.init), next: next
+        )
+    }
+
+    private static func matches(_ event: PuffEvent, filter: UserFilter, quality: TimeQuality?) -> Bool {
+        filter.includes(event.record.userMode) && (quality == nil || quality == event.record.time.quality)
+    }
+
+    /// Adds the events without a date.
+    private func history(
+        _ page: DayPage, device id: UUID, period: UsagePeriod, filter: UserFilter, quality: TimeQuality?
+    ) async throws -> EventHistory {
+        let undated = try await repository.undatedEvents(device: id)
+            .filter { Self.matches($0, filter: filter, quality: quality) }
+        // Asking for undated events is asking to leave periods aside.
+        let showsUndated = period == .all || quality == .unknown
         return EventHistory(
-            days: Self.days(of: dated, start: \.record.time, calendar: calendar).map(EventHistory.Day.init),
+            days: page.days,
             undated: showsUndated ? undated.sorted(by: Self.isMoreRecent) : [],
-            hiddenUndatedCount: showsUndated ? 0 : undated.count
+            hiddenUndatedCount: showsUndated ? 0 : undated.count,
+            next: page.next
         )
     }
 

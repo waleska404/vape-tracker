@@ -53,6 +53,8 @@ protocol EventRepository: Sendable {
     func eventCount(device id: UUID) async throws -> Int
     /// - Parameter dates: Limits the start of the event. Nil for any date.
     func datedEvents(device id: UUID, in dates: Range<Date>?) async throws -> [PuffEvent]
+    /// The last events that start in `dates`, most recent first.
+    func latestEvents(device id: UUID, in dates: Range<Date>, limit: Int) async throws -> [PuffEvent]
     func undatedEvents(device id: UUID) async throws -> [PuffEvent]
     func firstEventDate(device id: UUID) async throws -> Date?
 }

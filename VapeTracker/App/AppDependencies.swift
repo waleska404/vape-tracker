@@ -12,12 +12,18 @@ struct AppDependencies: Sendable {
     var calendar: @Sendable () -> Calendar
     var makeID: @Sendable () -> UUID
     var exportDirectory: URL
+    /// Where settings are kept. Nil for the app's own.
+    var settingsSuite: String?
 
     static func live() throws -> AppDependencies {
         let directory = URL.applicationSupportDirectory
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        return AppDependencies(
-            repository: try SwiftDataEventRepository(url: directory.appending(path: "VapeTracker.store")),
+        return live(repository: try SwiftDataEventRepository(url: directory.appending(path: "VapeTracker.store")))
+    }
+
+    static func live(repository: any EventRepository) -> AppDependencies {
+        AppDependencies(
+            repository: repository,
             makeTransport: { profile, configuration in
                 guard profile.source == .demo else { return nil }
                 var accessory = SimulatedAccessory.demo(endingAt: profile.createdAt)
@@ -30,6 +36,8 @@ struct AppDependencies: Sendable {
             exportDirectory: URL.temporaryDirectory.appending(path: "Export")
         )
     }
+
+    var settings: UserDefaults { settingsSuite.flatMap(UserDefaults.init) ?? .standard }
 
     var exportService: ExportService {
         ExportService(repository: repository, now: now, calendar: calendar, directory: exportDirectory)

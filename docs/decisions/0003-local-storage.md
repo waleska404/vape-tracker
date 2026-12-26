@@ -15,4 +15,4 @@ SwiftData, behind the `EventRepository` protocol, in `Application Support/VapeTr
 
 ## Open
 
-- iOS 17 has no SwiftData indexes beyond unique attributes. Measure date queries with large histories before adding more.
+- There are no indexes beyond unique attributes: iOS 17, the first minimum, did not support them. Date queries were fast enough with 100,000 events ([0008](0008-ios-26-paging-and-ui-tests.md)), so none have been added.
