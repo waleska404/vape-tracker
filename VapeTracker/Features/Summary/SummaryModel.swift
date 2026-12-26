@@ -10,6 +10,7 @@ final class SummaryModel {
         var revision: Int
         var period: UsagePeriod
         var filter: UserFilter
+        var gapOverrideMs: Int64?
         var activation: Int
     }
 
@@ -35,7 +36,9 @@ final class SummaryModel {
         }
         isLoading = true
         do {
-            let report = try await query.report(device: deviceID, period: request.period, filter: request.filter)
+            let report = try await query.report(
+                device: deviceID, period: request.period, filter: request.filter, gapOverrideMs: request.gapOverrideMs
+            )
             // A newer request has replaced this one.
             guard !Task.isCancelled else { return }
             self.report = report

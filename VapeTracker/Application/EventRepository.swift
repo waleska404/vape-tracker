@@ -42,6 +42,8 @@ protocol EventRepository: Sendable {
     func eventCount(generation id: UUID) async throws -> Int
     /// Events of one generation in the order the accessory recorded them.
     func events(generation id: UUID) async throws -> [PuffEvent]
+    /// The event recorded just before the given ID, if it is stored.
+    func event(before eventID: Int64, generation id: UUID) async throws -> PuffEvent?
 
     // Across all generations of a profile, in no particular order.
 

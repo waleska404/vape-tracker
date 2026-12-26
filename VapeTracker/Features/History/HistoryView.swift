@@ -1,0 +1,150 @@
+import SwiftUI
+
+struct HistoryView: View {
+    let device: DeviceModel
+    let query: HistoryQuery
+
+    @State private var period = UsagePeriod.last30Days
+    @State private var filter = UserFilter.both
+    @State private var quality: TimeQuality?
+    @State private var history: EventHistory?
+    @State private var hasFailed = false
+
+    private struct Request: Hashable {
+        var deviceID: UUID?
+        var revision: Int
+        var period: UsagePeriod
+        var filter: UserFilter
+        var quality: TimeQuality?
+    }
+
+    private var request: Request {
+        Request(
+            deviceID: device.profile?.id, revision: device.revision, period: period, filter: filter, quality: quality
+        )
+    }
+
+    var body: some View {
+        NavigationStack {
+            Group {
+                if let profile = device.profile {
+                    list(for: profile)
+                } else if device.isLoaded {
+                    NoAccessoryView(model: device)
+                }
+            }
+            .navigationTitle("History")
+            .navigationDestination(for: PuffEvent.self) { EventDetailView(event: $0, query: query) }
+        }
+        .task(id: request) { await load() }
+    }
+
+    private func load() async {
+        guard let deviceID = request.deviceID else { return }
+        do {
+            let result = try await query.events(device: deviceID, period: period, filter: filter, quality: quality)
+            guard !Task.isCancelled else { return }
+            history = result
+            hasFailed = false
+        } catch {
+            if !Task.isCancelled { hasFailed = true }
+        }
+    }
+
+    private func list(for profile: DeviceProfile) -> some View {
+        List {
+            Section {
+                PeriodPicker(period: $period)
+                    .disabled(quality == .unknown)
+                UserPicker(filter: $filter)
+                Picker("Date", selection: $quality) {
+                    Text("Any").tag(TimeQuality?.none)
+                    Text("Recorded").tag(TimeQuality?.some(.synced))
+                    Text("Estimated").tag(TimeQuality?.some(.backfilled))
+                    Text("No date").tag(TimeQuality?.some(.unknown))
+                }
+            } header: {
+                DemoLabel(profile: profile)
+                    .textCase(nil)
+            } footer: {
+                if let history, history.hiddenUndatedCount > 0 {
+                    Button("Show events without a date: \(history.hiddenUndatedCount)") { quality = .unknown }
+                        .font(.footnote)
+                }
+            }
+            if hasFailed {
+                Label("The data could not be saved or read on this iPhone.", systemImage: "exclamationmark.triangle")
+            } else if let history {
+                if history.days.isEmpty, history.undated.isEmpty {
+                    Text("No events match these filters.")
+                        .foregroundStyle(.secondary)
+                }
+                ForEach(history.days) { day in
+                    Section {
+                        rows(day.events)
+                    } header: {
+                        Text(day.start, format: .dateTime.weekday(.wide).day().month(.wide).year())
+                    }
+                }
+                if !history.undated.isEmpty {
+                    Section("No date") { rows(history.undated) }
+                }
+            }
+        }
+        .pickerStyle(.menu)
+        .refreshable { await device.syncAndWait() }
+    }
+
+    private func rows(_ events: [PuffEvent]) -> some View {
+        ForEach(events) { event in
+            NavigationLink(value: event) { EventRow(event: event) }
+        }
+    }
+}
+
+struct EventRow: View {
+    let event: PuffEvent
+
+    var body: some View {
+        // Falls back to two lines when the text is large.
+        ViewThatFits(in: .horizontal) {
+            HStack {
+                description
+                Spacer()
+                duration
+            }
+            VStack(alignment: .leading) {
+                description
+                duration
+            }
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    private var description: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            if let date = event.record.time.date {
+                HStack {
+                    Text(date, format: .dateTime.hour().minute().second())
+                        .monospacedDigit()
+                    if event.record.time.quality == .backfilled {
+                        Text("Estimated")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+            } else {
+                Text("No date · power-on \(event.record.bootID)")
+            }
+            UserLabel(userMode: event.record.userMode)
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+        }
+    }
+
+    private var duration: some View {
+        Text(DurationText.seconds(event.record.durationMs))
+            .monospacedDigit()
+            .foregroundStyle(.secondary)
+    }
+}

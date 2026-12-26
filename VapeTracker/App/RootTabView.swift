@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Base navigation. History and Sessions are placeholders until they are implemented.
+/// Base navigation.
 struct RootTabView: View {
     private let dependencies: AppDependencies
     @State private var device: DeviceModel
@@ -10,20 +10,18 @@ struct RootTabView: View {
         _device = State(initialValue: DeviceModel(dependencies: dependencies))
     }
 
+    private var historyQuery: HistoryQuery {
+        HistoryQuery(repository: dependencies.repository, now: dependencies.now, calendar: dependencies.calendar)
+    }
+
     var body: some View {
         TabView {
             SummaryView(device: device, dependencies: dependencies)
                 .tabItem { Label("Summary", systemImage: "chart.bar") }
-            PendingFeatureView(
-                title: "History",
-                systemImage: "list.bullet",
-                message: "Activations recorded by the accessory will appear here."
-            )
-            PendingFeatureView(
-                title: "Sessions",
-                systemImage: "clock",
-                message: "Activations close together in time will be grouped here."
-            )
+            HistoryView(device: device, query: historyQuery)
+                .tabItem { Label("History", systemImage: "list.bullet") }
+            SessionsView(device: device, query: historyQuery)
+                .tabItem { Label("Sessions", systemImage: "clock") }
             DeviceView(model: device)
                 .tabItem { Label("Device", systemImage: "sensor") }
         }

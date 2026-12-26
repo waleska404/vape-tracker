@@ -189,6 +189,15 @@ actor SwiftDataEventRepository: EventRepository {
         return try makeContext().fetch(descriptor).map { try $0.domainModel() }
     }
 
+    func event(before eventID: Int64, generation id: UUID) throws -> PuffEvent? {
+        var descriptor = FetchDescriptor<StoredEvent>(
+            predicate: #Predicate { $0.generationID == id && $0.eventID < eventID },
+            sortBy: [SortDescriptor(\.eventID, order: .reverse)]
+        )
+        descriptor.fetchLimit = 1
+        return try makeContext().fetch(descriptor).first?.domainModel()
+    }
+
     func datedEvents(device id: UUID, in dates: Range<Date>?) throws -> [PuffEvent] {
         let lower = dates.map { Self.epochMs($0.lowerBound) } ?? .min
         let upper = dates.map { Self.epochMs($0.upperBound) } ?? .max

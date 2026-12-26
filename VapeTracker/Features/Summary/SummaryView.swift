@@ -6,6 +6,7 @@ struct SummaryView: View {
     /// Counts returns to the foreground, when "today" may have changed.
     @State private var activation = 0
     @Environment(\.scenePhase) private var scenePhase
+    @AppStorage(SessionGapSetting.key) private var gapSetting = SessionGapSetting.accessory
 
     init(device: DeviceModel, dependencies: AppDependencies) {
         self.device = device
@@ -15,7 +16,8 @@ struct SummaryView: View {
     private var request: SummaryModel.Request {
         SummaryModel.Request(
             deviceID: device.profile?.id, revision: device.revision,
-            period: model.period, filter: model.filter, activation: activation
+            period: model.period, filter: model.filter,
+            gapOverrideMs: gapSetting.overrideMs, activation: activation
         )
     }
 
@@ -51,7 +53,7 @@ struct SummaryView: View {
                         )
                     } else {
                         Group {
-                            MetricsSection(metrics: report.summary.metrics)
+                            MetricsSection(metrics: report.summary.metrics, sessionCount: report.sessionCount)
                             UsageChart(summary: report.summary, filter: report.filter)
                                 .card()
                             CoverageSection(report: report, coverage: device.generation?.coverage)
@@ -78,9 +80,7 @@ private struct SyncStatusLine: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            if profile.source == .demo {
-                Label("Demo with invented data", systemImage: "testtube.2")
-            }
+            DemoLabel(profile: profile)
             switch device.status {
             case .syncing(let phase):
                 Text(phase.message)
@@ -114,23 +114,15 @@ private struct SummaryFilters: View {
 
     private var pickers: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Picker("Period", selection: $model.period) {
-                Text("Today").tag(UsagePeriod.today)
-                Text("7 days").tag(UsagePeriod.last7Days)
-                Text("30 days").tag(UsagePeriod.last30Days)
-                Text("All").tag(UsagePeriod.all)
-            }
-            Picker("User", selection: $model.filter) {
-                Text("Personal").tag(UserFilter.personal)
-                Text("Guests").tag(UserFilter.guest)
-                Text("Both").tag(UserFilter.both)
-            }
+            PeriodPicker(period: $model.period)
+            UserPicker(filter: $model.filter)
         }
     }
 }
 
 private struct MetricsSection: View {
     let metrics: UsageMetrics
+    let sessionCount: Int
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
@@ -145,13 +137,20 @@ private struct MetricsSection: View {
             .accessibilityElement(children: .combine)
             .card()
 
-            let layout = dynamicTypeSize.isAccessibilitySize
-                ? AnyLayout(VStackLayout(spacing: 16)) : AnyLayout(HStackLayout(spacing: 16))
-            layout {
-                tile("Active time", value: metrics.count > 0 ? Self.total(metrics.totalDurationMs) : "—")
-                tile("Average duration", value: metrics.meanDurationMs.map(Self.mean) ?? "—")
+            tiles {
+                tile("Active time", value: metrics.count > 0 ? DurationText.long(metrics.totalDurationMs) : "—")
+                tile("Average duration", value: metrics.meanDurationMs.map(DurationText.seconds) ?? "—")
+            }
+            tiles {
+                tile("Sessions", value: sessionCount.formatted())
             }
         }
+    }
+
+    private func tiles(@ViewBuilder content: () -> some View) -> some View {
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(spacing: 16)) : AnyLayout(HStackLayout(spacing: 16))
+        return layout { content() }
     }
 
     private func tile(_ title: LocalizedStringKey, value: String) -> some View {
@@ -165,16 +164,6 @@ private struct MetricsSection: View {
         }
         .accessibilityElement(children: .combine)
         .card()
-    }
-
-    private static func total(_ milliseconds: Int64) -> String {
-        Duration.milliseconds(milliseconds)
-            .formatted(.units(allowed: [.hours, .minutes, .seconds], width: .abbreviated))
-    }
-
-    private static func mean(_ milliseconds: Double) -> String {
-        Duration.milliseconds(milliseconds)
-            .formatted(.units(allowed: [.seconds], width: .abbreviated, fractionalPart: .show(length: 1)))
     }
 }
 
@@ -215,13 +204,5 @@ private struct CoverageSection: View {
         }
         .font(.subheadline)
         .foregroundStyle(.secondary)
-    }
-}
-
-extension View {
-    func card() -> some View {
-        frame(maxWidth: .infinity, alignment: .leading)
-            .padding()
-            .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 16))
     }
 }

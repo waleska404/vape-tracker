@@ -13,7 +13,8 @@ It detects activations. It does not confirm inhalation or measure nicotine, dose
 | Simulated accessory and sync | Done, tested |
 | Device tab | Basic: demo, sync and status |
 | Summary tab | Metrics, filters, chart and coverage |
-| History and sessions | Placeholder tabs |
+| History tab | Events by day, filters and details |
+| Sessions tab | Grouping, adjustable gap and timeline |
 | Bluetooth | Waiting for the final hardware and its contract |
 
 The app cannot connect to a real accessory yet. To try it, open the Device tab and start the demo, which uses a simulated accessory and invented data.
