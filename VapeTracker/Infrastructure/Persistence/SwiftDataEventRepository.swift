@@ -189,6 +189,40 @@ actor SwiftDataEventRepository: EventRepository {
         return try makeContext().fetch(descriptor).map { try $0.domainModel() }
     }
 
+    func datedEvents(device id: UUID, in dates: Range<Date>?) throws -> [PuffEvent] {
+        let lower = dates.map { Self.epochMs($0.lowerBound) } ?? .min
+        let upper = dates.map { Self.epochMs($0.upperBound) } ?? .max
+        let descriptor = FetchDescriptor<StoredEvent>(predicate: #Predicate { event in
+            // SwiftData cannot translate a forced unwrap.
+            if let epochMs = event.epochMs {
+                event.deviceID == id && epochMs >= lower && epochMs < upper
+            } else {
+                false
+            }
+        })
+        return try makeContext().fetch(descriptor).map { try $0.domainModel() }
+    }
+
+    func undatedEvents(device id: UUID) throws -> [PuffEvent] {
+        let descriptor = FetchDescriptor<StoredEvent>(predicate: #Predicate {
+            $0.deviceID == id && $0.epochMs == nil
+        })
+        return try makeContext().fetch(descriptor).map { try $0.domainModel() }
+    }
+
+    func firstEventDate(device id: UUID) throws -> Date? {
+        var descriptor = FetchDescriptor<StoredEvent>(
+            predicate: #Predicate { $0.deviceID == id && $0.epochMs != nil },
+            sortBy: [SortDescriptor(\.epochMs)]
+        )
+        descriptor.fetchLimit = 1
+        return try makeContext().fetch(descriptor).first?.domainModel().record.time.date
+    }
+
+    private static func epochMs(_ date: Date) -> Int64 {
+        Int64((date.timeIntervalSince1970 * 1000).rounded())
+    }
+
     // MARK: Snapshots
 
     func completeSync(

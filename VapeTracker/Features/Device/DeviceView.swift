@@ -1,11 +1,7 @@
 import SwiftUI
 
 struct DeviceView: View {
-    @State private var model: DeviceModel
-
-    init(dependencies: AppDependencies) {
-        _model = State(initialValue: DeviceModel(dependencies: dependencies))
-    }
+    let model: DeviceModel
 
     var body: some View {
         NavigationStack {
@@ -13,25 +9,10 @@ struct DeviceView: View {
                 if let profile = model.profile {
                     details(of: profile)
                 } else if model.isLoaded {
-                    welcome
+                    NoAccessoryView(model: model)
                 }
             }
             .navigationTitle("Device")
-        }
-        .task { await model.load() }
-    }
-
-    private var welcome: some View {
-        ContentUnavailableView {
-            Label("No accessory", systemImage: "sensor")
-        } description: {
-            Text("Connecting to a real accessory is not available yet. You can try the app with a simulated one and invented data.")
-            if case .failed(let failure) = model.status {
-                Text(failure.message)
-            }
-        } actions: {
-            Button("Try the demo") { Task { await model.startDemo() } }
-                .buttonStyle(.borderedProminent)
         }
     }
 
@@ -89,7 +70,7 @@ struct DeviceView: View {
     }
 }
 
-private extension SyncPhase {
+extension SyncPhase {
     var message: LocalizedStringKey {
         switch self {
         case .connecting, .identifying: "Connecting…"
@@ -103,7 +84,7 @@ private extension SyncPhase {
     }
 }
 
-private extension SyncFailure {
+extension SyncFailure {
     var message: LocalizedStringKey {
         switch self {
         case .connectionLost: "The accessory could not be reached. Saved data is not affected."

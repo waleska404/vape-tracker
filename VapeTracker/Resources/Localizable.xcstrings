@@ -1,6 +1,39 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "30 days": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 días"
+          }
+        }
+      }
+    },
+    "7 days": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 días"
+          }
+        }
+      }
+    },
+    "About this data": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sobre estos datos"
+          }
+        }
+      }
+    },
     "Activations close together in time will be grouped here.": {
       "extractionState": "manual",
       "localizations": {
@@ -19,6 +52,50 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aquí aparecerán las activaciones registradas por el accesorio."
+          }
+        }
+      }
+    },
+    "Active time": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiempo activo"
+          }
+        }
+      }
+    },
+    "All": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todo"
+          }
+        }
+      }
+    },
+    "Average duration": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duración media"
+          }
+        }
+      }
+    },
+    "Both": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ambos"
           }
         }
       }
@@ -78,6 +155,17 @@
         }
       }
     },
+    "Date": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fecha"
+          }
+        }
+      }
+    },
     "Demo accessory": {
       "extractionState": "manual",
       "localizations": {
@@ -85,6 +173,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Accesorio de demo"
+          }
+        }
+      }
+    },
+    "Demo with invented data": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demo con datos inventados"
           }
         }
       }
@@ -133,6 +232,17 @@
         }
       }
     },
+    "Estimated time: %lld. It was worked out after syncing the accessory's clock.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con hora estimada: %lld. Se calculó después de poner en hora el accesorio."
+          }
+        }
+      }
+    },
     "Events saved in the app": {
       "extractionState": "manual",
       "localizations": {
@@ -144,6 +254,39 @@
         }
       }
     },
+    "Events without a date count in the totals but are not in the chart.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los eventos sin fecha cuentan en los totales, pero no salen en la gráfica."
+          }
+        }
+      }
+    },
+    "Events without a date only count under All.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los eventos sin fecha solo cuentan en Todo."
+          }
+        }
+      }
+    },
+    "Exact values": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valores exactos"
+          }
+        }
+      }
+    },
     "Finishing…": {
       "extractionState": "manual",
       "localizations": {
@@ -151,6 +294,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Terminando…"
+          }
+        }
+      }
+    },
+    "Guests": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invitados"
           }
         }
       }
@@ -173,6 +327,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Última sincronización"
+          }
+        }
+      }
+    },
+    "Last sync: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Última sincronización: %@"
           }
         }
       }
@@ -210,13 +375,46 @@
         }
       }
     },
-    "No data yet. The usage summary will arrive in a future version.": {
+    "No events yet": {
       "extractionState": "manual",
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Todavía no hay datos. El resumen de uso llegará en una próxima versión."
+            "value": "Aún no hay eventos"
+          }
+        }
+      }
+    },
+    "No puffs detected in this period.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se han detectado caladas en este periodo."
+          }
+        }
+      }
+    },
+    "None of these events has a date.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ninguno de estos eventos tiene fecha."
+          }
+        }
+      }
+    },
+    "Not synced yet": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin sincronizar todavía"
           }
         }
       }
@@ -228,6 +426,94 @@
           "stringUnit": {
             "state": "translated",
             "value": "No se ha borrado nada. Cierra la app y vuelve a abrirla."
+          }
+        }
+      }
+    },
+    "Period": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Periodo"
+          }
+        }
+      }
+    },
+    "Personal": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personal"
+          }
+        }
+      }
+    },
+    "Puffs": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caladas"
+          }
+        }
+      }
+    },
+    "Puffs by day": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caladas por día"
+          }
+        }
+      }
+    },
+    "Puffs by hour": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caladas por hora"
+          }
+        }
+      }
+    },
+    "Puffs by month": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caladas por mes"
+          }
+        }
+      }
+    },
+    "Puffs by week": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caladas por semana"
+          }
+        }
+      }
+    },
+    "Puffs detected": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caladas detectadas"
           }
         }
       }
@@ -287,6 +573,17 @@
         }
       }
     },
+    "Sync to download what the accessory has recorded.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sincroniza para descargar lo que ha registrado el accesorio."
+          }
+        }
+      }
+    },
     "The accessory could not be reached. Saved data is not affected.": {
       "extractionState": "manual",
       "localizations": {
@@ -294,6 +591,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "No se ha podido conectar con el accesorio. Los datos guardados no se ven afectados."
+          }
+        }
+      }
+    },
+    "The accessory detects when the vape lights up. It does not measure inhalation or nicotine.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El accesorio detecta cuándo se enciende la luz del vapeador. No mide la inhalación ni la nicotina."
           }
         }
       }
@@ -375,6 +683,17 @@
         }
       }
     },
+    "There is no dated data before %@. Earlier days are not necessarily days without use.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay datos con fecha antes del %@. Los días anteriores no son necesariamente días sin uso."
+          }
+        }
+      }
+    },
     "This app version does not support the accessory's firmware.": {
       "extractionState": "manual",
       "localizations": {
@@ -397,6 +716,28 @@
         }
       }
     },
+    "Today": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoy"
+          }
+        }
+      }
+    },
+    "Touch a bar to see its value": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca una barra para ver su valor"
+          }
+        }
+      }
+    },
     "Try the demo": {
       "extractionState": "manual",
       "localizations": {
@@ -415,6 +756,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Al día. Eventos nuevos: %lld"
+          }
+        }
+      }
+    },
+    "User": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usuario"
+          }
+        }
+      }
+    },
+    "With date: %lld · Without date: %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con fecha: %1$lld · Sin fecha: %2$lld"
           }
         }
       }

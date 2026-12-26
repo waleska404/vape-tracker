@@ -1,7 +1,8 @@
 import Foundation
 import Observation
 
-/// State of the Device tab: the demo profile and its synchronization.
+/// The current accessory and its synchronization, shared by all tabs so that only one sync
+/// can run.
 @MainActor
 @Observable
 final class DeviceModel {
@@ -17,6 +18,8 @@ final class DeviceModel {
     private(set) var generation: DeviceGeneration?
     private(set) var storedEventCount = 0
     private(set) var status = Status.idle
+    /// Changes whenever stored data may have changed.
+    private(set) var revision = 0
 
     private let dependencies: AppDependencies
     private var coordinator: SyncCoordinator?
@@ -39,6 +42,7 @@ final class DeviceModel {
             status = .failed(.storage)
         }
         isLoaded = true
+        revision += 1
     }
 
     func startDemo() async {
@@ -76,6 +80,12 @@ final class DeviceModel {
             status = result
             syncTask = nil
         }
+    }
+
+    /// Joins the running sync if there is one.
+    func syncAndWait() async {
+        sync()
+        await syncTask?.value
     }
 
     func cancel() {

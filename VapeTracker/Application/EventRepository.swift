@@ -42,6 +42,13 @@ protocol EventRepository: Sendable {
     func eventCount(generation id: UUID) async throws -> Int
     /// Events of one generation in the order the accessory recorded them.
     func events(generation id: UUID) async throws -> [PuffEvent]
+
+    // Across all generations of a profile, in no particular order.
+
+    /// - Parameter dates: Limits the start of the event. Nil for any date.
+    func datedEvents(device id: UUID, in dates: Range<Date>?) async throws -> [PuffEvent]
+    func undatedEvents(device id: UUID) async throws -> [PuffEvent]
+    func firstEventDate(device id: UUID) async throws -> Date?
 }
 
 struct PageCommit: Sendable, Hashable {

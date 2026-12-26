@@ -1,5 +1,4 @@
 import Foundation
-import SwiftUI
 
 /// Composition root. Everything non-deterministic the app needs is injected from here,
 /// so features and use cases never reach for `Date()`, `Calendar.current` or `UUID()`.
@@ -27,17 +26,5 @@ struct AppDependencies: Sendable {
             calendar: { .autoupdatingCurrent },
             makeID: { UUID() }
         )
-    }
-}
-
-private struct AppDependenciesKey: EnvironmentKey {
-    static let defaultValue: AppDependencies? = nil
-}
-
-extension EnvironmentValues {
-    /// Nil only outside the app's view hierarchy, such as in previews.
-    var dependencies: AppDependencies? {
-        get { self[AppDependenciesKey.self] }
-        set { self[AppDependenciesKey.self] = newValue }
     }
 }

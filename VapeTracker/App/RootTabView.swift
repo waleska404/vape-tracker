@@ -1,16 +1,19 @@
 import SwiftUI
 
-/// Base navigation. Tabs other than Device are placeholders until their feature is implemented.
+/// Base navigation. History and Sessions are placeholders until they are implemented.
 struct RootTabView: View {
-    @Environment(\.dependencies) private var dependencies
+    private let dependencies: AppDependencies
+    @State private var device: DeviceModel
+
+    init(dependencies: AppDependencies) {
+        self.dependencies = dependencies
+        _device = State(initialValue: DeviceModel(dependencies: dependencies))
+    }
 
     var body: some View {
         TabView {
-            PendingFeatureView(
-                title: "Summary",
-                systemImage: "chart.bar",
-                message: "No data yet. The usage summary will arrive in a future version."
-            )
+            SummaryView(device: device, dependencies: dependencies)
+                .tabItem { Label("Summary", systemImage: "chart.bar") }
             PendingFeatureView(
                 title: "History",
                 systemImage: "list.bullet",
@@ -21,14 +24,9 @@ struct RootTabView: View {
                 systemImage: "clock",
                 message: "Activations close together in time will be grouped here."
             )
-            if let dependencies {
-                DeviceView(dependencies: dependencies)
-                    .tabItem { Label("Device", systemImage: "sensor") }
-            }
+            DeviceView(model: device)
+                .tabItem { Label("Device", systemImage: "sensor") }
         }
+        .task { await device.load() }
     }
-}
-
-#Preview {
-    RootTabView()
 }

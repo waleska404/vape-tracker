@@ -8,8 +8,7 @@ struct VapeTrackerApp: App {
         WindowGroup {
             switch dependencies {
             case .success(let dependencies):
-                RootTabView()
-                    .environment(\.dependencies, dependencies)
+                RootTabView(dependencies: dependencies)
             case .failure:
                 ContentUnavailableView(
                     "Your data could not be opened",
