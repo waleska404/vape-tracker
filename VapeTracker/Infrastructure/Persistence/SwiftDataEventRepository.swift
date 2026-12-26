@@ -16,7 +16,7 @@ actor SwiftDataEventRepository: EventRepository {
     /// Opens the database at `url`, or a temporary one in memory. If it cannot be opened,
     /// this throws and leaves the file untouched: never delete it to recover.
     init(url: URL?, allowsSave: Bool = true) throws {
-        let schema = Schema(versionedSchema: SchemaV1.self)
+        let schema = Schema(versionedSchema: CurrentSchema.self)
         let configuration = if let url {
             ModelConfiguration(schema: schema, url: url, allowsSave: allowsSave, cloudKitDatabase: .none)
         } else {
@@ -84,6 +84,32 @@ actor SwiftDataEventRepository: EventRepository {
         try context.save()
     }
 
+    func observe(_ info: DeviceInfo, generation id: UUID, at date: Date) throws {
+        let context = makeContext()
+        let generation = try writableGeneration(id, in: context)
+        guard let profile = try storedProfile(generation.deviceID, in: context) else {
+            throw RepositoryError.profileNotFound
+        }
+        profile.lastObservedInfo = try JSONEncoder().encode(info)
+        profile.lastConnectedAt = date
+        profile.hardwareID = profile.hardwareID ?? info.hardwareID
+
+        let wasSeenBefore = generation.lastObservedRecordID != nil
+        if wasSeenBefore, let resetID = info.bounds.resetID, resetID != generation.resetID,
+           resetID > generation.lastCommittedCursor + 1 {
+            generation.noteGap()
+        }
+        generation.observe(info.bounds)
+        generation.lastObservedRecordID = info.lastRecordID
+        try context.save()
+    }
+
+    func markIdentityConflict(generation id: UUID) throws {
+        let context = makeContext()
+        try writableGeneration(id, in: context).coverage = CoverageState.identityConflict.rawValue
+        try context.save()
+    }
+
     func setNeedsHistoryRefresh(_ isNeeded: Bool, generation id: UUID) throws {
         let context = makeContext()
         try writableGeneration(id, in: context).needsHistoryRefresh = isNeeded
@@ -133,12 +159,11 @@ actor SwiftDataEventRepository: EventRepository {
             }
         }
 
-        // Events up to the committed cursor are already here, even if the page was
-        // requested from further back to read history again.
-        if page.isCursorBeforeRetained, let oldest = page.bounds.oldestEventID,
-           generation.lastCommittedCursor < oldest,
-           generation.coverage != CoverageState.identityConflict.rawValue {
-            generation.coverage = CoverageState.possibleGap.rawValue
+        // Same test as `isCursorBeforeRetained`, but against what is stored: that flag is
+        // about the requested cursor, which goes back to 0 when history is read again.
+        if generation.lastCommittedCursor > 0, let oldest = page.bounds.oldestEventID,
+           generation.lastCommittedCursor < oldest {
+            generation.noteGap()
         }
         generation.observe(page.bounds)
         generation.lastCommittedCursor = max(generation.lastCommittedCursor, page.nextCursor)
@@ -152,12 +177,51 @@ actor SwiftDataEventRepository: EventRepository {
         )
     }
 
+    func eventCount(generation id: UUID) throws -> Int {
+        try makeContext().fetchCount(FetchDescriptor<StoredEvent>(predicate: #Predicate { $0.generationID == id }))
+    }
+
     func events(generation id: UUID) throws -> [PuffEvent] {
         let descriptor = FetchDescriptor<StoredEvent>(
             predicate: #Predicate { $0.generationID == id },
             sortBy: [SortDescriptor(\.eventID)]
         )
         return try makeContext().fetch(descriptor).map { try $0.domainModel() }
+    }
+
+    // MARK: Snapshots
+
+    func completeSync(
+        stats: StatsSnapshot, configuration: ConfigurationSnapshot, endsRefresh: Bool,
+        generation id: UUID, at date: Date
+    ) throws {
+        let context = makeContext()
+        let generation = try writableGeneration(id, in: context)
+        guard let profile = try storedProfile(generation.deviceID, in: context) else {
+            throw RepositoryError.profileNotFound
+        }
+        if endsRefresh { generation.needsHistoryRefresh = false }
+        switch CoverageState(rawValue: generation.coverage) {
+        case .unknown: generation.coverage = CoverageState.observed.rawValue
+        case .identityConflict: generation.coverage = CoverageState.possibleGap.rawValue
+        case .observed, .possibleGap, nil: break
+        }
+        profile.lastSuccessfulSyncAt = date
+        let snapshots = try storedSnapshots(profile.id, in: context)
+        snapshots.stats = try JSONEncoder().encode(stats)
+        snapshots.configuration = try JSONEncoder().encode(configuration)
+        try context.save()
+    }
+
+    func save(_ configuration: ConfigurationSnapshot, device id: UUID) throws {
+        let context = makeContext()
+        guard try storedProfile(id, in: context) != nil else { throw RepositoryError.profileNotFound }
+        try storedSnapshots(id, in: context).configuration = try JSONEncoder().encode(configuration)
+        try context.save()
+    }
+
+    func snapshots(device id: UUID) throws -> DeviceSnapshots {
+        try storedSnapshots(id, in: makeContext()).domainModel()
     }
 
     // MARK: Helpers
@@ -176,12 +240,28 @@ actor SwiftDataEventRepository: EventRepository {
         try context.fetch(FetchDescriptor<StoredGeneration>(predicate: #Predicate { $0.id == id })).first
     }
 
+    /// The device's row, inserted into `context` if it has none yet.
+    private func storedSnapshots(_ deviceID: UUID, in context: ModelContext) throws -> StoredSnapshots {
+        let descriptor = FetchDescriptor<StoredSnapshots>(predicate: #Predicate { $0.deviceID == deviceID })
+        if let stored = try context.fetch(descriptor).first { return stored }
+        let created = StoredSnapshots(deviceID: deviceID)
+        context.insert(created)
+        return created
+    }
+
     private func writableGeneration(_ id: UUID, in context: ModelContext) throws -> StoredGeneration {
         guard let generation = try storedGeneration(id, in: context) else {
             throw RepositoryError.generationNotFound
         }
         guard generation.archivedAt == nil else { throw RepositoryError.generationArchived }
         return generation
+    }
+}
+
+private extension StoredGeneration {
+    func noteGap() {
+        guard coverage != CoverageState.identityConflict.rawValue else { return }
+        coverage = CoverageState.possibleGap.rawValue
     }
 }
 

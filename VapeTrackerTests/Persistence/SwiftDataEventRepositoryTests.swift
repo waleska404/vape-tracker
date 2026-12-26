@@ -1,4 +1,5 @@
 import Foundation
+import SwiftData
 import Testing
 @testable import VapeTracker
 
@@ -178,6 +179,14 @@ struct SwiftDataEventRepositoryTests {
         #expect(generation.lastObservedBounds == HistoryBounds(oldestEventID: 20, newestEventID: 100, resetID: nil))
     }
 
+    @Test func warnsAboutAPossibleGapWhenRereadingFromTheBeginning() async throws {
+        let repository = try SwiftDataEventRepository(url: nil)
+        let id = try await addProfile(to: repository).currentGenerationID
+        _ = try await repository.commit(page([record(1), record(9)]), requestedAfter: 0, generation: id, at: start)
+        _ = try await repository.commit(page([record(20)], oldest: 20), requestedAfter: 0, generation: id, at: start)
+        #expect(try await repository.generation(id)?.coverage == .possibleGap)
+    }
+
     @Test func remembersThatTheDeviceWasSeenEmpty() async throws {
         let repository = try SwiftDataEventRepository(url: nil)
         let id = try await addProfile(to: repository).currentGenerationID
@@ -251,6 +260,37 @@ struct SwiftDataEventRepositoryTests {
         }
         await #expect(throws: RepositoryError.generationNotFound) {
             try await repository.commit(page([record(1)]), requestedAfter: 0, generation: UUID(), at: start)
+        }
+    }
+
+    // MARK: Migration
+
+    @Test func opensADatabaseOfTheFirstVersion() async throws {
+        try await withTemporaryStore { url in
+            let deviceID = UUID()
+            let generation = DeviceGeneration(id: UUID(), deviceID: deviceID, createdAt: start, lastCommittedCursor: 1)
+            let profile = DeviceProfile(
+                id: deviceID, displayName: "Old", source: .hardware, currentGenerationID: generation.id, createdAt: start
+            )
+            let event = PuffEvent(
+                deviceID: deviceID, generationID: generation.id, record: record(1), source: .device,
+                importedAt: start, lastUpdatedAt: start
+            )
+            do {
+                let schema = Schema(versionedSchema: SchemaV1.self)
+                let context = ModelContext(try ModelContainer(
+                    for: schema, configurations: ModelConfiguration(schema: schema, url: url, cloudKitDatabase: .none)
+                ))
+                context.insert(try StoredProfile(profile))
+                context.insert(StoredGeneration(generation))
+                context.insert(StoredEvent(event))
+                try context.save()
+            }
+            let repository = try SwiftDataEventRepository(url: url)
+            #expect(try await repository.profiles() == [profile])
+            #expect(try await repository.generation(generation.id) == generation)
+            #expect(try await repository.events(generation: generation.id) == [event])
+            #expect(try await repository.snapshots(device: deviceID) == DeviceSnapshots())
         }
     }
 }

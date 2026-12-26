@@ -45,7 +45,8 @@ extension StoredGeneration {
         hasObservedBounds = true
         oldestEventID = bounds.oldestEventID
         newestEventID = bounds.newestEventID
-        resetID = bounds.resetID
+        // The marker rotates out; the reset it recorded still happened.
+        resetID = bounds.resetID ?? resetID
     }
 
     func domainModel() throws -> DeviceGeneration {
@@ -102,6 +103,16 @@ extension StoredEvent {
             source: source,
             importedAt: importedAt,
             lastUpdatedAt: lastUpdatedAt
+        )
+    }
+}
+
+extension StoredSnapshots {
+    func domainModel() -> DeviceSnapshots {
+        let decoder = JSONDecoder()
+        return DeviceSnapshots(
+            stats: stats.flatMap { try? decoder.decode(StatsSnapshot.self, from: $0) },
+            configuration: configuration.flatMap { try? decoder.decode(ConfigurationSnapshot.self, from: $0) }
         )
     }
 }

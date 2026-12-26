@@ -23,13 +23,79 @@
         }
       }
     },
-    "Connecting to the accessory is not available yet.": {
+    "Cancel": {
       "extractionState": "manual",
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "La conexión con el accesorio todavía no está disponible."
+            "value": "Cancelar"
+          }
+        }
+      }
+    },
+    "Checking the clock…": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprobando el reloj…"
+          }
+        }
+      }
+    },
+    "Connecting to a real accessory is not available yet. You can try the app with a simulated one and invented data.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todavía no se puede conectar un accesorio real. Puedes probar la app con uno simulado y datos inventados."
+          }
+        }
+      }
+    },
+    "Connecting…": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectando…"
+          }
+        }
+      }
+    },
+    "Connection lost. Trying again…": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conexión perdida. Reintentando…"
+          }
+        }
+      }
+    },
+    "Demo accessory": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accesorio de demo"
+          }
+        }
+      }
+    },
+    "Demo: this accessory is simulated and its data is invented.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demo: este accesorio es simulado y sus datos son inventados."
           }
         }
       }
@@ -45,6 +111,50 @@
         }
       }
     },
+    "Downloading: %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descargando: %lld"
+          }
+        }
+      }
+    },
+    "Downloading: %lld of %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descargando: %1$lld de %2$lld"
+          }
+        }
+      }
+    },
+    "Events saved in the app": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eventos guardados en la app"
+          }
+        }
+      }
+    },
+    "Finishing…": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminando…"
+          }
+        }
+      }
+    },
     "History": {
       "extractionState": "manual",
       "localizations": {
@@ -52,6 +162,50 @@
           "stringUnit": {
             "state": "translated",
             "value": "Historial"
+          }
+        }
+      }
+    },
+    "Last sync": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Última sincronización"
+          }
+        }
+      }
+    },
+    "Name": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre"
+          }
+        }
+      }
+    },
+    "Never": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nunca"
+          }
+        }
+      }
+    },
+    "No accessory": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin accesorio"
           }
         }
       }
@@ -89,6 +243,17 @@
         }
       }
     },
+    "Some events may have been lost before they could be read.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es posible que se hayan perdido algunos eventos antes de poder leerlos."
+          }
+        }
+      }
+    },
     "Summary": {
       "extractionState": "manual",
       "localizations": {
@@ -96,6 +261,160 @@
           "stringUnit": {
             "state": "translated",
             "value": "Resumen"
+          }
+        }
+      }
+    },
+    "Sync did not finish.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La sincronización no ha terminado."
+          }
+        }
+      }
+    },
+    "Sync now": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sincronizar ahora"
+          }
+        }
+      }
+    },
+    "The accessory could not be reached. Saved data is not affected.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha podido conectar con el accesorio. Los datos guardados no se ven afectados."
+          }
+        }
+      }
+    },
+    "The accessory is busy. Try again in a moment.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El accesorio está ocupado. Inténtalo dentro de un momento."
+          }
+        }
+      }
+    },
+    "The accessory is recording. Waiting…": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El accesorio está registrando. Esperando…"
+          }
+        }
+      }
+    },
+    "The accessory reported an error.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El accesorio ha comunicado un error."
+          }
+        }
+      }
+    },
+    "The accessory sent data that could not be read. Try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El accesorio ha enviado datos que no se pueden leer. Inténtalo de nuevo."
+          }
+        }
+      }
+    },
+    "The accessory's clock could not be set. New events will have no date for now.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha podido poner en hora el accesorio. De momento, los eventos nuevos no tendrán fecha."
+          }
+        }
+      }
+    },
+    "The data could not be saved or read on this iPhone.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se han podido guardar o leer los datos en este iPhone."
+          }
+        }
+      }
+    },
+    "There are more events to download. Sync again to continue.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quedan eventos por descargar. Vuelve a sincronizar para continuar."
+          }
+        }
+      }
+    },
+    "This app version does not support the accessory's firmware.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta versión de la app no es compatible con el firmware del accesorio."
+          }
+        }
+      }
+    },
+    "This does not look like the same accessory. Syncing stopped to protect your history.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No parece el mismo accesorio. La sincronización se ha detenido para proteger tu historial."
+          }
+        }
+      }
+    },
+    "Try the demo": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Probar la demo"
+          }
+        }
+      }
+    },
+    "Up to date. New events: %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Al día. Eventos nuevos: %lld"
           }
         }
       }

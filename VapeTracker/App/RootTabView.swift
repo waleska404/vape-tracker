@@ -1,7 +1,9 @@
 import SwiftUI
 
-/// Base navigation. Each tab is a placeholder until its feature is implemented.
+/// Base navigation. Tabs other than Device are placeholders until their feature is implemented.
 struct RootTabView: View {
+    @Environment(\.dependencies) private var dependencies
+
     var body: some View {
         TabView {
             PendingFeatureView(
@@ -19,11 +21,10 @@ struct RootTabView: View {
                 systemImage: "clock",
                 message: "Activations close together in time will be grouped here."
             )
-            PendingFeatureView(
-                title: "Device",
-                systemImage: "sensor",
-                message: "Connecting to the accessory is not available yet."
-            )
+            if let dependencies {
+                DeviceView(dependencies: dependencies)
+                    .tabItem { Label("Device", systemImage: "sensor") }
+            }
         }
     }
 }

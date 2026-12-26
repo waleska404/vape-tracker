@@ -1,12 +1,17 @@
 import Foundation
 
-/// How confident the app is that it holds everything the accessory recorded.
+/// Whether the app may be missing events recorded since it started following the accessory.
+/// Events overwritten before the first sync are outside its reach and not reflected here.
 enum CoverageState: String, Sendable, Codable {
+    /// Synchronized at least once with no sign of missing events.
     case observed
-    /// The cursor fell behind the oldest retained event. Rows may have been overwritten,
-    /// but ID gaps are also legitimate, so no loss count can be derived.
+    /// Events may have been overwritten or reset before being read. ID gaps are also
+    /// legitimate, so no loss count can be derived. It is never cleared.
     case possibleGap
+    /// Not fully synchronized yet.
     case unknown
+    /// The accessory's records do not match the stored ones. A later successful sync turns
+    /// this into `possibleGap`.
     case identityConflict
 }
 

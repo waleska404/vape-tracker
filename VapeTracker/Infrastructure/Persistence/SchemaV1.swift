@@ -1,8 +1,7 @@
 import Foundation
 import SwiftData
 
-/// First version of the local database. Once released, never edit it: add `SchemaV2` and
-/// a migration stage.
+/// First version of the local database. Never edit it: add a version and a migration stage.
 enum SchemaV1: VersionedSchema {
     static let versionIdentifier = Schema.Version(1, 0, 0)
     static var models: [any PersistentModel.Type] {
@@ -98,12 +97,3 @@ enum SchemaV1: VersionedSchema {
         }
     }
 }
-
-enum MigrationPlan: SchemaMigrationPlan {
-    static var schemas: [any VersionedSchema.Type] { [SchemaV1.self] }
-    static var stages: [MigrationStage] { [] }
-}
-
-typealias StoredProfile = SchemaV1.StoredProfile
-typealias StoredGeneration = SchemaV1.StoredGeneration
-typealias StoredEvent = SchemaV1.StoredEvent

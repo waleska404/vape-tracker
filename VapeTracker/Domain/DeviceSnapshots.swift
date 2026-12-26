@@ -29,7 +29,7 @@ struct DeviceInfo: Sendable, Hashable, Codable {
 
 /// Totals accumulated by the accessory since its last reset. Kept apart from locally
 /// stored events: snapshots must never be added up.
-struct DeviceStats: Sendable, Hashable {
+struct DeviceStats: Sendable, Hashable, Codable {
     let personalCount: Int64
     let guestCount: Int64
     let personalDurationMs: Int64
@@ -43,7 +43,7 @@ enum DeviceClock: Sendable, Hashable {
     case synced(epochMs: Int64)
 }
 
-struct DeviceConfiguration: Sendable, Hashable {
+struct DeviceConfiguration: Sendable, Hashable, Codable {
     static let defaultSessionGapMs: Int64 = 300_000
 
     let sessionGapMs: Int64
@@ -67,4 +67,22 @@ struct EventPage: Sendable, Hashable {
     /// The requested cursor is older than the oldest retained event. A warning about
     /// coverage, not proof of lost puffs.
     let isCursorBeforeRetained: Bool
+}
+
+/// Totals as they were when read. Shown apart from stored events and never added to them.
+struct StatsSnapshot: Sendable, Hashable, Codable {
+    let stats: DeviceStats
+    let bootID: Int64
+    let retrievedAt: Date
+}
+
+/// The last configuration the accessory confirmed.
+struct ConfigurationSnapshot: Sendable, Hashable, Codable {
+    let configuration: DeviceConfiguration
+    let retrievedAt: Date
+}
+
+struct DeviceSnapshots: Sendable, Hashable {
+    var stats: StatsSnapshot?
+    var configuration: ConfigurationSnapshot?
 }

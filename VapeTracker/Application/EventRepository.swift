@@ -13,6 +13,10 @@ protocol EventRepository: Sendable {
     /// Archives the profile's current generation and makes `generation` the current one.
     /// Events of the archived generation are kept.
     func startGeneration(_ generation: DeviceGeneration) async throws
+    /// Records what the accessory reported when it was identified. A reset that may have
+    /// erased unread events is noted in the coverage.
+    func observe(_ info: DeviceInfo, generation id: UUID, at date: Date) async throws
+    func markIdentityConflict(generation id: UUID) async throws
     /// Set before synchronizing the accessory's clock, and cleared only once the retained
     /// history has been read again in full.
     func setNeedsHistoryRefresh(_ isNeeded: Bool, generation id: UUID) async throws
@@ -26,6 +30,16 @@ protocol EventRepository: Sendable {
         _ page: EventPage, requestedAfter requestedCursor: Int64, generation id: UUID, at date: Date
     ) async throws -> PageCommit
 
+    /// Closes a sync that reached the end of the history, saving everything at once.
+    /// - Parameter endsRefresh: Whether the retained history was read from the beginning.
+    func completeSync(
+        stats: StatsSnapshot, configuration: ConfigurationSnapshot, endsRefresh: Bool,
+        generation id: UUID, at date: Date
+    ) async throws
+    func save(_ configuration: ConfigurationSnapshot, device id: UUID) async throws
+    func snapshots(device id: UUID) async throws -> DeviceSnapshots
+
+    func eventCount(generation id: UUID) async throws -> Int
     /// Events of one generation in the order the accessory recorded them.
     func events(generation id: UUID) async throws -> [PuffEvent]
 }
