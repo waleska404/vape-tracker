@@ -89,6 +89,17 @@
         }
       }
     },
+    "Accessory totals": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Totales del accesorio"
+          }
+        }
+      }
+    },
     "Active time": {
       "extractionState": "manual",
       "localizations": {
@@ -122,6 +133,17 @@
         }
       }
     },
+    "All its events will be deleted from this iPhone. This cannot be undone. The accessory is not erased: if you connect it again, the app will download what it still keeps.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se borrarán todos sus eventos de este iPhone. No se puede deshacer. El accesorio no se borra: si lo vuelves a conectar, la app descargará lo que aún conserve."
+          }
+        }
+      }
+    },
     "Any": {
       "extractionState": "manual",
       "localizations": {
@@ -133,6 +155,94 @@
         }
       }
     },
+    "Archive": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archivar"
+          }
+        }
+      }
+    },
+    "Archive accessory": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archivar accesorio"
+          }
+        }
+      }
+    },
+    "Archive this accessory?": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Archivar este accesorio?"
+          }
+        }
+      }
+    },
+    "Archived": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archivados"
+          }
+        }
+      }
+    },
+    "Archived accessories": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accesorios archivados"
+          }
+        }
+      }
+    },
+    "Archived on %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archivado el %@"
+          }
+        }
+      }
+    },
+    "As of %@. The accessory counts since its last reset, so these can differ from the app's history. The mode is changed with the accessory's button.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datos del %@. El accesorio cuenta desde su último reinicio de datos, así que puede no coincidir con el historial de la app. El modo se cambia con el botón del accesorio."
+          }
+        }
+      }
+    },
+    "As of %@. The app sets the clock when needed.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datos del %@. La app pone el reloj en hora cuando hace falta."
+          }
+        }
+      }
+    },
     "Average duration": {
       "extractionState": "manual",
       "localizations": {
@@ -140,6 +250,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Duración media"
+          }
+        }
+      }
+    },
+    "Board": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Placa"
           }
         }
       }
@@ -177,6 +298,39 @@
         }
       }
     },
+    "Capacity": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capacidad"
+          }
+        }
+      }
+    },
+    "Change language in Settings": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambiar idioma en Ajustes"
+          }
+        }
+      }
+    },
+    "Changes the name": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambia el nombre"
+          }
+        }
+      }
+    },
     "Checking the clock…": {
       "extractionState": "manual",
       "localizations": {
@@ -184,6 +338,39 @@
           "stringUnit": {
             "state": "translated",
             "value": "Comprobando el reloj…"
+          }
+        }
+      }
+    },
+    "Clock when connecting": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reloj al conectar"
+          }
+        }
+      }
+    },
+    "Close": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerrar"
+          }
+        }
+      }
+    },
+    "Confirmed by the accessory on %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirmado por el accesorio el %@."
           }
         }
       }
@@ -221,6 +408,28 @@
         }
       }
     },
+    "Current mode": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modo actual"
+          }
+        }
+      }
+    },
+    "Current value": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valor actual"
+          }
+        }
+      }
+    },
     "Date": {
       "extractionState": "manual",
       "localizations": {
@@ -228,6 +437,50 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fecha"
+          }
+        }
+      }
+    },
+    "Days and hours follow the iPhone's time zone.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los días y las horas siguen la zona horaria del iPhone."
+          }
+        }
+      }
+    },
+    "Delete": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrar"
+          }
+        }
+      }
+    },
+    "Delete data": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrar datos"
+          }
+        }
+      }
+    },
+    "Delete the data of “%@”?": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Borrar los datos de «%@»?"
           }
         }
       }
@@ -283,6 +536,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dispositivo"
+          }
+        }
+      }
+    },
+    "Do this only if it is your accessory and its memory was erased or replaced. If it is a different one, disconnect it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hazlo solo si es tu accesorio y se ha borrado o cambiado su memoria. Si es otro distinto, desconéctalo."
           }
         }
       }
@@ -353,6 +617,17 @@
         }
       }
     },
+    "Events": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eventos"
+          }
+        }
+      }
+    },
     "Events saved in the app": {
       "extractionState": "manual",
       "localizations": {
@@ -360,6 +635,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Eventos guardados en la app"
+          }
+        }
+      }
+    },
+    "Events without a date are only included when the period is All.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los eventos sin fecha solo se incluyen si el periodo es Todo."
           }
         }
       }
@@ -397,6 +683,28 @@
         }
       }
     },
+    "Export": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportar"
+          }
+        }
+      }
+    },
+    "Export data": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportar datos"
+          }
+        }
+      }
+    },
     "Finishing…": {
       "extractionState": "manual",
       "localizations": {
@@ -404,6 +712,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Terminando…"
+          }
+        }
+      }
+    },
+    "Firmware": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Firmware"
+          }
+        }
+      }
+    },
+    "From %@ to %@. A pause this long starts a new session.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De %1$@ a %2$@. Una pausa así de larga inicia una sesión nueva."
           }
         }
       }
@@ -452,6 +782,39 @@
         }
       }
     },
+    "It is protected by the iPhone's own encryption and is included in its backups. The app adds no further encryption.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo protege el cifrado del propio iPhone y se incluye en sus copias de seguridad. La app no añade otro cifrado."
+          }
+        }
+      }
+    },
+    "It works without your iPhone. The app downloads what it recorded.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Funciona sin el iPhone. La app descarga lo que ha registrado."
+          }
+        }
+      }
+    },
+    "Its data is kept but no longer shown. You can restore it from the Device tab.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sus datos se conservan, pero dejan de mostrarse. Puedes restaurarlo desde la pestaña Dispositivo."
+          }
+        }
+      }
+    },
     "Last sync": {
       "extractionState": "manual",
       "localizations": {
@@ -481,6 +844,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Duración"
+          }
+        }
+      }
+    },
+    "Minutes": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minutos"
           }
         }
       }
@@ -518,6 +892,17 @@
         }
       }
     },
+    "New value": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuevo valor"
+          }
+        }
+      }
+    },
     "No accessory": {
       "extractionState": "manual",
       "localizations": {
@@ -525,6 +910,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sin accesorio"
+          }
+        }
+      }
+    },
+    "No archived accessories.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay accesorios archivados."
           }
         }
       }
@@ -606,6 +1002,28 @@
         }
       }
     },
+    "Not now": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ahora no"
+          }
+        }
+      }
+    },
+    "Not set": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin ajustar"
+          }
+        }
+      }
+    },
     "Not synced yet": {
       "extractionState": "manual",
       "localizations": {
@@ -624,6 +1042,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "No se ha borrado nada. Cierra la app y vuelve a abrirla."
+          }
+        }
+      }
+    },
+    "On time": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En hora"
           }
         }
       }
@@ -679,6 +1108,39 @@
           "stringUnit": {
             "state": "translated",
             "value": "Encendido"
+          }
+        }
+      }
+    },
+    "Prepare file": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparar archivo"
+          }
+        }
+      }
+    },
+    "Privacy and data": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacidad y datos"
+          }
+        }
+      }
+    },
+    "Protocol": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protocolo"
           }
         }
       }
@@ -771,6 +1233,50 @@
         }
       }
     },
+    "Range of IDs": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rango de ID"
+          }
+        }
+      }
+    },
+    "Read the whole history again": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volver a leer todo el historial"
+          }
+        }
+      }
+    },
+    "Reading everything again can recover dates. It deletes nothing and creates no duplicates.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volver a leer todo puede recuperar fechas. No borra nada ni crea duplicados."
+          }
+        }
+      }
+    },
+    "Record and understand your use": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registra y comprende tu uso"
+          }
+        }
+      }
+    },
     "Recorded": {
       "extractionState": "manual",
       "localizations": {
@@ -782,6 +1288,61 @@
         }
       }
     },
+    "Restore": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurar"
+          }
+        }
+      }
+    },
+    "Restoring one archives the current accessory.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Al restaurar uno se archiva el accesorio actual."
+          }
+        }
+      }
+    },
+    "Save": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar"
+          }
+        }
+      }
+    },
+    "Save in the accessory": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar en el accesorio"
+          }
+        }
+      }
+    },
+    "Saved in the accessory: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardado en el accesorio: %@"
+          }
+        }
+      }
+    },
     "Saved in the app": {
       "extractionState": "manual",
       "localizations": {
@@ -789,6 +1350,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Guardada en la app"
+          }
+        }
+      }
+    },
+    "Seconds": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segundos"
           }
         }
       }
@@ -811,6 +1383,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sesiones"
+          }
+        }
+      }
+    },
+    "Share file": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compartir archivo"
           }
         }
       }
@@ -870,6 +1453,39 @@
         }
       }
     },
+    "Start a new history": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empezar un historial nuevo"
+          }
+        }
+      }
+    },
+    "Start a new history?": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Empezar un historial nuevo?"
+          }
+        }
+      }
+    },
+    "Stored in the accessory": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardado en el accesorio"
+          }
+        }
+      }
+    },
     "Summary": {
       "extractionState": "manual",
       "localizations": {
@@ -914,6 +1530,17 @@
         }
       }
     },
+    "Sync to see the accessory's details.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sincroniza para ver los detalles del accesorio."
+          }
+        }
+      }
+    },
     "Technical details": {
       "extractionState": "manual",
       "localizations": {
@@ -921,6 +1548,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Detalles técnicos"
+          }
+        }
+      }
+    },
+    "The CSV file shows when and how the vape was used. Share it only with people you trust.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El archivo CSV muestra cuándo y cómo se ha usado el vapeador. Compártelo solo con personas de confianza."
+          }
+        }
+      }
+    },
+    "The Sessions tab is using its own value, so this change will not be seen there.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La pestaña Sesiones usa su propio valor, así que allí no se notará este cambio."
           }
         }
       }
@@ -943,6 +1592,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "El accesorio detecta cuándo se enciende la luz del vapeador. No mide la inhalación ni la nicotina."
+          }
+        }
+      }
+    },
+    "The accessory detects when your vape lights up and for how long. It does not measure inhalation or nicotine.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El accesorio detecta cuándo se enciende la luz de tu vapeador y durante cuánto tiempo. No mide la inhalación ni la nicotina."
           }
         }
       }
@@ -1024,6 +1684,17 @@
         }
       }
     },
+    "The app keeps everything saved so far and downloads the accessory's records separately. Puffs present in both would be counted twice.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La app conserva todo lo guardado y descarga aparte los registros del accesorio. Las caladas que estén en ambos se contarían dos veces."
+          }
+        }
+      }
+    },
     "The data could not be saved or read on this iPhone.": {
       "extractionState": "manual",
       "localizations": {
@@ -1031,6 +1702,39 @@
           "stringUnit": {
             "state": "translated",
             "value": "No se han podido guardar o leer los datos en este iPhone."
+          }
+        }
+      }
+    },
+    "The demo uses a simulated accessory and invented data. Connecting to a real accessory is not available yet.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La demo usa un accesorio simulado y datos inventados. Todavía no se puede conectar un accesorio real."
+          }
+        }
+      }
+    },
+    "The demo's events and settings will be deleted from this iPhone. This cannot be undone, but you can start a new demo.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se borrarán de este iPhone los eventos y ajustes de la demo. No se puede deshacer, pero puedes empezar otra demo."
+          }
+        }
+      }
+    },
+    "The file could not be created.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha podido crear el archivo."
           }
         }
       }
@@ -1101,6 +1805,17 @@
         }
       }
     },
+    "Time between sessions": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiempo entre sesiones"
+          }
+        }
+      }
+    },
     "Time since power-on": {
       "extractionState": "manual",
       "localizations": {
@@ -1108,6 +1823,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tiempo desde el encendido"
+          }
+        }
+      }
+    },
+    "Time zone": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zona horaria"
           }
         }
       }
@@ -1207,6 +1933,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "No se han podido abrir tus datos"
+          }
+        }
+      }
+    },
+    "Your data stays on this iPhone. There is no account and nothing is sent anywhere.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus datos se quedan en este iPhone. No hay cuenta y no se envía nada a ningún sitio."
+          }
+        }
+      }
+    },
+    "Your history is stored only on this iPhone. The app has no account, ads or analytics and does not use the Internet.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu historial se guarda solo en este iPhone. La app no tiene cuenta, anuncios ni analítica y no usa Internet."
           }
         }
       }

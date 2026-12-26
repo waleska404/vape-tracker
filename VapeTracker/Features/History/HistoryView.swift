@@ -19,6 +19,7 @@ struct HistoryView: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var history: EventHistory?
     @State private var hasFailed = false
+    @State private var isExporting = false
 
     private struct Request: Hashable {
         var deviceID: UUID?
@@ -74,12 +75,7 @@ struct HistoryView: View {
                 PeriodPicker(period: $state.period)
                     .disabled(state.quality == .unknown)
                 UserPicker(filter: $state.filter)
-                Picker("Date", selection: $state.quality) {
-                    Text("Any").tag(TimeQuality?.none)
-                    Text("Recorded").tag(TimeQuality?.some(.synced))
-                    Text("Estimated").tag(TimeQuality?.some(.backfilled))
-                    Text("No date").tag(TimeQuality?.some(.unknown))
-                }
+                DateQualityPicker(quality: $state.quality)
             } header: {
                 DemoLabel(profile: profile)
                     .textCase(nil)
@@ -110,6 +106,15 @@ struct HistoryView: View {
         }
         .pickerStyle(.menu)
         .refreshable { await device.syncAndWait() }
+        .toolbar {
+            Button("Export data", systemImage: "square.and.arrow.up") { isExporting = true }
+        }
+        .sheet(isPresented: $isExporting) {
+            ExportView(
+                profile: profile, service: device.exportService,
+                selection: .init(period: state.period, filter: state.filter, quality: state.quality)
+            )
+        }
     }
 
     private func rows(_ events: [PuffEvent]) -> some View {

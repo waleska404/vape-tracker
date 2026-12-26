@@ -90,7 +90,7 @@ private struct SyncStatusLine: View {
                 Text(phase.message)
             case .failed(let failure):
                 Label(failure.message, systemImage: "exclamationmark.triangle")
-            case .idle, .finished:
+            case .idle, .finished, .configured:
                 if let date = profile.lastSuccessfulSyncAt {
                     Text("Last sync: \(date, format: .dateTime.day().month().hour().minute())")
                 } else {

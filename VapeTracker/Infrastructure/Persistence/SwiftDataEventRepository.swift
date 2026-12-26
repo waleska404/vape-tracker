@@ -61,6 +61,20 @@ actor SwiftDataEventRepository: EventRepository {
         try context.save()
     }
 
+    func delete(profile id: UUID) throws {
+        let context = makeContext()
+        guard let profile = try storedProfile(id, in: context) else { throw RepositoryError.profileNotFound }
+        // Row by row and not as a batch: it all has to be part of the same save.
+        try context.fetch(FetchDescriptor<StoredEvent>(predicate: #Predicate { $0.deviceID == id }))
+            .forEach(context.delete)
+        try context.fetch(FetchDescriptor<StoredGeneration>(predicate: #Predicate { $0.deviceID == id }))
+            .forEach(context.delete)
+        try context.fetch(FetchDescriptor<StoredSnapshots>(predicate: #Predicate { $0.deviceID == id }))
+            .forEach(context.delete)
+        context.delete(profile)
+        try context.save()
+    }
+
     // MARK: Generations
 
     func generation(_ id: UUID) throws -> DeviceGeneration? {
@@ -179,6 +193,10 @@ actor SwiftDataEventRepository: EventRepository {
 
     func eventCount(generation id: UUID) throws -> Int {
         try makeContext().fetchCount(FetchDescriptor<StoredEvent>(predicate: #Predicate { $0.generationID == id }))
+    }
+
+    func eventCount(device id: UUID) throws -> Int {
+        try makeContext().fetchCount(FetchDescriptor<StoredEvent>(predicate: #Predicate { $0.deviceID == id }))
     }
 
     func events(generation id: UUID) throws -> [PuffEvent] {

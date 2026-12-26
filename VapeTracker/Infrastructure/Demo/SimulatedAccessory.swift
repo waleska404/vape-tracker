@@ -37,7 +37,7 @@ struct SimulatedAccessory: Sendable {
     // Persistent across reboots.
     private var records: [Record] = []
     private var lastRecordID: Int64 = 0
-    private var sessionGapMs = DeviceConfiguration.defaultSessionGapMs
+    var sessionGapMs = DeviceConfiguration.defaultSessionGapMs
     private var totals: [UserMode: (count: Int64, durationMs: Int64)] = [:]
 
     // Lost on reboot.

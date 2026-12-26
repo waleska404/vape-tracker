@@ -11,13 +11,15 @@ It detects activations. It does not confirm inhalation or measure nicotine, dose
 | Domain models and protocol v1 client | Done, tested |
 | Local storage | Done, tested |
 | Simulated accessory and sync | Done, tested |
-| Device tab | Basic: demo, sync and status |
+| Device tab | Sync, session gap, details, archiving |
+| Data control | CSV export and local deletion |
+| Welcome screen | Done |
 | Summary tab | Metrics, filters, chart and coverage |
 | History tab | Events by day, filters and details |
 | Sessions tab | Grouping, adjustable gap and timeline |
 | Bluetooth | Waiting for the final hardware and its contract |
 
-The app cannot connect to a real accessory yet. To try it, open the Device tab and start the demo, which uses a simulated accessory and invented data.
+The app cannot connect to a real accessory yet. To try it, start the demo from the welcome screen or the Device tab. It uses a simulated accessory and invented data.
 
 ## Requirements
 
@@ -36,7 +38,7 @@ If `xcodebuild` reports that it requires Xcode, prefix the command with `DEVELOP
 ## Layout
 
 - `VapeTracker/Domain`: models, free of UI, storage and transport.
-- `VapeTracker/Application`: sync, usage reports and the storage interface.
+- `VapeTracker/Application`: sync, usage reports, export and the storage interface.
 - `VapeTracker/Infrastructure/Demo`: simulated accessory.
 - `VapeTracker/Infrastructure/Persistence`: SwiftData storage.
 - `VapeTracker/Infrastructure/Protocol`: framing, commands, validation and the protocol client.
@@ -47,4 +49,4 @@ If `xcodebuild` reports that it requires Xcode, prefix the command with `DEVELOP
 
 ## Privacy
 
-Everything stays on the device: no account, backend, analytics or third-party services.
+Everything stays on the device: no account, backend, analytics or third-party services. The history leaves the app only if you export it, or as part of the iPhone's own backups. It can be deleted from the Device tab.

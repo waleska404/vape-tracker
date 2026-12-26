@@ -8,6 +8,9 @@ protocol EventRepository: Sendable {
     func profile(_ id: UUID) async throws -> DeviceProfile?
     /// Saves the mutable fields of an existing profile, except its current generation.
     func update(_ profile: DeviceProfile) async throws
+    /// Permanently deletes a profile with all its generations, events, cursors and
+    /// snapshots, or nothing at all. The accessory is not involved.
+    func delete(profile id: UUID) async throws
 
     func generation(_ id: UUID) async throws -> DeviceGeneration?
     /// Archives the profile's current generation and makes `generation` the current one.
@@ -47,6 +50,7 @@ protocol EventRepository: Sendable {
 
     // Across all generations of a profile, in no particular order.
 
+    func eventCount(device id: UUID) async throws -> Int
     /// - Parameter dates: Limits the start of the event. Nil for any date.
     func datedEvents(device id: UUID, in dates: Range<Date>?) async throws -> [PuffEvent]
     func undatedEvents(device id: UUID) async throws -> [PuffEvent]

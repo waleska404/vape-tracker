@@ -59,6 +59,19 @@ struct UserPicker: View {
     }
 }
 
+struct DateQualityPicker: View {
+    @Binding var quality: TimeQuality?
+
+    var body: some View {
+        Picker("Date", selection: $quality) {
+            Text("Any").tag(TimeQuality?.none)
+            Text("Recorded").tag(TimeQuality?.some(.synced))
+            Text("Estimated").tag(TimeQuality?.some(.backfilled))
+            Text("No date").tag(TimeQuality?.some(.unknown))
+        }
+    }
+}
+
 enum DurationText {
     /// Hours, minutes and whole seconds.
     static func long(_ milliseconds: Int64) -> String {
