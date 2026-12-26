@@ -67,6 +67,17 @@
         }
       }
     },
+    "Nothing has been deleted. Close the app and open it again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha borrado nada. Cierra la app y vuelve a abrirla."
+          }
+        }
+      }
+    },
     "Sessions": {
       "extractionState": "manual",
       "localizations": {
@@ -85,6 +96,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Resumen"
+          }
+        }
+      }
+    },
+    "Your data could not be opened": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se han podido abrir tus datos"
           }
         }
       }

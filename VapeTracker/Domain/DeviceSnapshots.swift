@@ -1,7 +1,7 @@
 import Foundation
 
 /// Limits of the event history currently visible on the accessory.
-struct HistoryBounds: Sendable, Hashable {
+struct HistoryBounds: Sendable, Hashable, Codable {
     /// Nil when no events are retained.
     let oldestEventID: Int64?
     let newestEventID: Int64?
@@ -11,7 +11,7 @@ struct HistoryBounds: Sendable, Hashable {
 }
 
 /// Identity and capabilities reported by the accessory.
-struct DeviceInfo: Sendable, Hashable {
+struct DeviceInfo: Sendable, Hashable, Codable {
     let protocolVersion: Int
     let firmwareVersion: String
     let hardwareID: String?

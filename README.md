@@ -10,7 +10,8 @@ It detects activations. It does not confirm inhalation or measure nicotine, dose
 |---|---|
 | Domain models and protocol v1 client | Done, tested |
 | Base navigation | Placeholder tabs |
-| Local storage, simulated device and sync | Not started |
+| Local storage | Done, tested |
+| Simulated device and sync | Not started |
 | Summary, history, sessions, device settings | Not started |
 | Bluetooth | Waiting for the final hardware and its contract |
 
@@ -33,6 +34,8 @@ If `xcodebuild` reports that it requires Xcode, prefix the command with `DEVELOP
 ## Layout
 
 - `VapeTracker/Domain`: models, free of UI, storage and transport.
+- `VapeTracker/Application`: use cases and the storage interface.
+- `VapeTracker/Infrastructure/Persistence`: SwiftData storage.
 - `VapeTracker/Infrastructure/Protocol`: framing, commands, validation and the protocol client.
 - `VapeTracker/Infrastructure/Transport`: the byte transport interface.
 - `VapeTracker/App`, `VapeTracker/Features`: composition root and SwiftUI views.
