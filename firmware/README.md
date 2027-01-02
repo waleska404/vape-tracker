@@ -32,6 +32,7 @@ V0.1, V0.2, V0.3 and V0.5 were not preserved. Sketches marked as reconstructions
 | `tests/Blink_Test` | Built-in LED (reconstruction) | The original test worked; this copy has not been run on the board |
 | `tests/VapeTracker_BLE_Test` | `PING` and `INFO` over the Nordic UART Service | Worked on the board |
 | `tests/VapeTracker_Flash_Test` | Appends and counts test events in internal flash (`A` adds, `R` reads) | Not yet tried on the board |
+| `tests/VapeTracker_QSPI_Test` | Writes a 16-byte signature to the last sector of the external QSPI flash, only if it is empty, and verifies it (`W` writes, `R` reads) | Not yet confirmed on the board |
 
 These are diagnostics, not the final firmware. In particular, the Bluetooth test has no authentication and does not define the app's Bluetooth contract.
 
