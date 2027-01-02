@@ -1,6 +1,6 @@
 # Accessory protocol v1
 
-Describes firmware V0.8 as implemented in [`VapeTracker_V08.ino`](../VapeTracker_V08.ino). If they disagree, the firmware wins.
+Describes firmware V0.8 as implemented in [`VapeTracker_V08.ino`](../firmware/arduino-mega/VapeTracker_V08/VapeTracker_V08.ino). If they disagree, the firmware wins.
 
 ## Transport
 

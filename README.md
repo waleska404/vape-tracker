@@ -47,7 +47,7 @@ If `xcodebuild` reports that it requires Xcode, prefix the command with `DEVELOP
 - `VapeTracker/Infrastructure/Transport`: the byte transport interface.
 - `VapeTracker/App`, `VapeTracker/Features`: composition root and SwiftUI views.
 - `VapeTrackerTests`, `VapeTrackerUITests`: unit tests, and UI tests that run against the simulated accessory with a database in memory.
-- `VapeTracker_V08.ino`: accessory firmware V0.8 (Arduino Mega 2560), the source of truth for the protocol.
+- `firmware/`: [every version of the accessory sketches](firmware/README.md), by board. `VapeTracker_V08` (Arduino Mega 2560) is the source of truth for the protocol.
 - `docs/`: [protocol v1](docs/protocol-v1.md) and [decisions](docs/decisions/).
 
 ## Privacy
