@@ -28,7 +28,7 @@ The app cannot connect to a real accessory yet. To try it, start the demo from t
 ## Build and test
 
 ```bash
-xcodebuild test -project VapeTracker.xcodeproj -scheme VapeTracker \
+xcodebuild test -project app/VapeTracker.xcodeproj -scheme VapeTracker \
   -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.3' \
   -derivedDataPath build/DerivedData
 ```
@@ -39,14 +39,14 @@ If `xcodebuild` reports that it requires Xcode, prefix the command with `DEVELOP
 
 ## Layout
 
-- `VapeTracker/Domain`: models, free of UI, storage and transport.
-- `VapeTracker/Application`: sync, usage reports, export and the storage interface.
-- `VapeTracker/Infrastructure/Demo`: simulated accessory.
-- `VapeTracker/Infrastructure/Persistence`: SwiftData storage.
-- `VapeTracker/Infrastructure/Protocol`: framing, commands, validation and the protocol client.
-- `VapeTracker/Infrastructure/Transport`: the byte transport interface.
-- `VapeTracker/App`, `VapeTracker/Features`: composition root and SwiftUI views.
-- `VapeTrackerTests`, `VapeTrackerUITests`: unit tests, and UI tests that run against the simulated accessory with a database in memory.
+- `app/VapeTracker/Domain`: models, free of UI, storage and transport.
+- `app/VapeTracker/Application`: sync, usage reports, export and the storage interface.
+- `app/VapeTracker/Infrastructure/Demo`: simulated accessory.
+- `app/VapeTracker/Infrastructure/Persistence`: SwiftData storage.
+- `app/VapeTracker/Infrastructure/Protocol`: framing, commands, validation and the protocol client.
+- `app/VapeTracker/Infrastructure/Transport`: the byte transport interface.
+- `app/VapeTracker/App`, `app/VapeTracker/Features`: composition root and SwiftUI views.
+- `app/VapeTrackerTests`, `app/VapeTrackerUITests`: unit tests, and UI tests that run against the simulated accessory with a database in memory.
 - `firmware/`: [every version of the accessory sketches](firmware/README.md), by board. `VapeTracker_V08` (Arduino Mega 2560) is the source of truth for the protocol.
 - `docs/`: [protocol v1](docs/protocol-v1.md) and [decisions](docs/decisions/).
 
